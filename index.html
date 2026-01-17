@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Research Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h2>Research Portal</h2>
+            </div>
+            <div class="navbar-menu" id="navbarMenu">
+                <a href="#home" class="nav-link" onclick="showPage('home')">Home</a>
+                <a href="#dashboard" class="nav-link" onclick="showPage('dashboard')" style="display:none;" id="dashboardLink">Dashboard</a>
+                <a href="#profile" class="nav-link" onclick="showPage('profile')" style="display:none;" id="profileLink">Profile</a>
+                <button class="nav-link" id="signInBtn" onclick="showPage('login')" style="display:inline;">Sign In</button>
+                <button class="btn-logout" id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home/Dashboard Page -->
+    <div id="home" class="page active">
+        <div class="container">
+            <div class="home-header">
+                <div class="header-content">
+                    <h1>Research Projects</h1>
+                    <p>Explore all student research projects across the portal</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-primary" onclick="showPage('login')" style="display:none;" id="loginPageBtn">Sign In</button>
+                </div>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="search-section">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search projects, students, or fields..." class="search-input" onkeyup="filterProjects()">
+                </div>
+                <div class="filter-controls">
+                    <select id="filterStatus" class="filter-select" onchange="filterProjects()">
+                        <option value="">All Status</option>
+                        <option value="draft">Draft</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="approved">Approved</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                    <select id="filterField" class="filter-select" onchange="filterProjects()">
+                        <option value="">All Fields</option>
+                        <option value="Artificial Intelligence">Artificial Intelligence</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="allProjectsList" class="projects-grid-large">
+                <p class="loading">Loading projects...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login" class="page">
+        <div class="login-page-wrapper">
+            <div class="login-left">
+                <div class="login-content">
+                    <h1>Research Portal</h1>
+                    <p>Collaborate, share, and track your research projects with teachers</p>
+                    <ul class="features-list">
+                        <li>Upload and manage research files</li>
+                        <li>Get feedback from your teachers</li>
+                        <li>Track project approvals</li>
+                        <li>Monitor progress and grades</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="login-right">
+                <div class="login-form-container">
+                    <h2>Welcome Back</h2>
+                    <p class="login-subtitle">Sign in to your account</p>
+
+                    <form id="loginForm" onsubmit="handleLogin(event)" class="login-form">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="you@example.com" class="form-input">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" required placeholder="••••••••" class="form-input">
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-large">Sign In</button>
+                        <p class="error-msg" id="loginError"></p>
+                    </form>
+
+                    <div class="demo-section">
+                        <p class="demo-title">Demo Credentials</p>
+                        <div class="demo-items">
+                            <div class="demo-item">
+                                <span class="demo-label">Student:</span>
+                                <span class="demo-value">student1@example.com</span>
+                            </div>
+                            <div class="demo-item">
+                                <span class="demo-label">Teacher:</span>
+                                <span class="demo-value">teacher1@example.com</span>
+                            </div>
+                            <div class="demo-item">
+                                <span class="demo-label">Password:</span>
+                                <span class="demo-value">password</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard" class="page">
+        <div class="container">
+            <h1>Welcome, <span id="userName">User</span>!</h1>
+
+            <!-- Dashboard Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('projects')">My Projects</button>
+                <button class="tab-btn" onclick="showTab('submissions')">Submissions</button>
+                <button class="tab-btn" onclick="showTab('teacher-queue')" id="teacherQueueTab" style="display:none;">Pending Reviews</button>
+            </div>
+
+            <!-- My Projects Tab -->
+            <div id="projects" class="tab-content active">
+                <div class="section-header">
+                    <h2>My Projects</h2>
+                    <button class="btn-primary" onclick="showPage('create-project')" style="display:none;" id="createProjectBtn">+ New Project</button>
+                </div>
+                <div id="projectsList" class="projects-grid">
+                    <p class="loading">Loading projects...</p>
+                </div>
+            </div>
+
+            <!-- Submissions Tab -->
+            <div id="submissions" class="tab-content">
+                <h2>Submissions</h2>
+                <div id="submissionsList" class="submissions-list">
+                    <p class="loading">Loading submissions...</p>
+                </div>
+            </div>
+
+            <!-- Teacher Queue Tab -->
+            <div id="teacher-queue" class="tab-content">
+                <h2>Pending Reviews</h2>
+                <div id="teacherQueueList" class="projects-grid">
+                    <p class="loading">Loading pending reviews...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Detail Page -->
+    <div id="project-detail" class="page">
+        <div class="container">
+            <button class="btn-back" onclick="showPage('dashboard')">← Back to Dashboard</button>
+            
+            <div class="project-detail-container">
+                <div class="project-header">
+                    <h1 id="projectTitle">Project Title</h1>
+                    <p id="projectStatus" class="badge">Status</p>
+                </div>
+
+                <div class="project-grid">
+                    <!-- Project Info -->
+                    <div class="project-info">
+                        <div class="info-section">
+                            <h3>Project Information</h3>
+                            <div class="info-item">
+                                <label>Description:</label>
+                                <p id="projectDescription"></p>
+                            </div>
+                            <div class="info-item">
+                                <label>Research Field:</label>
+                                <p id="projectField"></p>
+                            </div>
+                            <div class="info-item">
+                                <label>Student:</label>
+                                <p id="projectStudent"></p>
+                            </div>
+                            <div class="info-item">
+                                <label>Teacher:</label>
+                                <p id="projectTeacher"></p>
+                            </div>
+                        </div>
+
+                        <!-- File Upload Section -->
+                        <div class="info-section" id="uploadSection" style="display:none;">
+                            <h3>Upload Submission</h3>
+                            <div class="form-group">
+                                <label>Submission Type:</label>
+                                <select id="submissionType" class="form-control">
+                                    <option value="proposal">Proposal</option>
+                                    <option value="progress">Progress Report</option>
+                                    <option value="final">Final Report</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Notes:</label>
+                                <textarea id="submissionNotes" class="form-control" placeholder="Add notes about this submission..."></textarea>
+                            </div>
+                            <button class="btn-primary" onclick="uploadSubmission()">Upload File</button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="project-side">
+                        <!-- Submissions -->
+                        <div class="info-section">
+                            <h3>Submissions</h3>
+                            <div id="projectSubmissions" class="submissions-list">
+                                <p>No submissions yet</p>
+                            </div>
+                        </div>
+
+                        <!-- Comments -->
+                        <div class="info-section">
+                            <h3>Feedback & Comments</h3>
+                            <div id="projectComments" class="comments-list">
+                                <p>No comments yet</p>
+                            </div>
+
+                            <!-- Add Comment -->
+                            <div class="add-comment">
+                                <textarea id="commentText" class="form-control" placeholder="Add a comment..."></textarea>
+                                <div class="comment-actions">
+                                    <select id="commentType" class="form-control">
+                                        <option value="general">Comment</option>
+                                        <option value="feedback">Feedback</option>
+                                        <option value="approval">Approval</option>
+                                    </select>
+                                    <button class="btn-primary" onclick="addComment()">Post Comment</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profile" class="page">
+        <div class="container">
+            <button class="btn-back" onclick="showPage('dashboard')">← Back to Dashboard</button>
+
+            <div class="profile-container">
+                <h1>My Profile</h1>
+
+                <div class="profile-form">
+                    <div class="form-group">
+                        <label>Full Name:</label>
+                        <input type="text" id="profileName" class="form-control" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" id="profileEmail" class="form-control" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Role:</label>
+                        <input type="text" id="profileRole" class="form-control" disabled>
+                    </div>
+
+                    <h3>Change Password</h3>
+
+                    <div class="form-group">
+                        <label>Current Password:</label>
+                        <input type="password" id="currentPassword" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label>New Password:</label>
+                        <input type="password" id="newPassword" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Confirm Password:</label>
+                        <input type="password" id="confirmPassword" class="form-control">
+                    </div>
+
+                    <button class="btn-primary" onclick="changePassword()">Update Password</button>
+                    <p class="error-msg" id="passwordError"></p>
+                    <p class="success-msg" id="passwordSuccess"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Project Page -->
+    <div id="create-project" class="page">
+        <div class="container">
+            <button class="btn-back" onclick="showPage('dashboard')">← Back to Dashboard</button>
+
+            <div class="form-container">
+                <h1>Create New Project</h1>
+
+                <form onsubmit="handleCreateProject(event)">
+                    <div class="form-group">
+                        <label>Project Title:</label>
+                        <input type="text" id="newProjectTitle" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description:</label>
+                        <textarea id="newProjectDescription" class="form-control" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Research Field:</label>
+                        <input type="text" id="newProjectField" class="form-control" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Create Project</button>
+                    <p class="error-msg" id="createProjectError"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
