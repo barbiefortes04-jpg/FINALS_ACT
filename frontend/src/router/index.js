@@ -45,15 +45,15 @@ const routes = [
         component: () => import('@/views/Projects.vue')
       },
       {
-        path: '/projects/:id',
-        name: 'ProjectDetail',
-        component: () => import('@/views/ProjectDetail.vue')
-      },
-      {
         path: '/projects/create',
         name: 'CreateProject',
         component: () => import('@/views/CreateProject.vue'),
         meta: { requiresStudent: true }
+      },
+      {
+        path: '/projects/:id',
+        name: 'ProjectDetail',
+        component: () => import('@/views/ProjectDetail.vue')
       },
       {
         path: '/profile',
