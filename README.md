@@ -262,16 +262,6 @@ A comprehensive web-based system for managing student research projects with rol
    ```
    Frontend will run on http://localhost:3000
 
-## Demo Accounts
-
-After running the SQL schema, you can login with these demo accounts:
-
-| Role | Email | Password |
-|------|-------|----------|
-| Admin | admin@research.edu | admin123 |
-| Mentor | maria.santos@research.edu | mentor123 |
-| Student | juan.delacruz@student.edu | student123 |
-
 ## Database Schema
 
 ### Users Table

@@ -16,7 +16,7 @@
             v-model="form.email"
             type="email"
             required
-            placeholder="Enter your email"
+            placeholder="you@spup.edu.ph"
           />
         </div>
 
@@ -41,12 +41,7 @@
         <router-link to="/register">Register here</router-link>
       </p>
 
-      <div class="demo-accounts">
-        <h3>Demo Accounts:</h3>
-        <p><strong>Admin:</strong> admin@example.com / password</p>
-        <p><strong>Mentor:</strong> teacher1@example.com / password</p>
-        <p><strong>Student:</strong> student1@example.com / password</p>
-      </div>
+
     </div>
   </div>
 </template>
@@ -212,22 +207,5 @@ input:focus {
   font-weight: 600;
 }
 
-.demo-accounts {
-  margin-top: 30px;
-  padding: 20px;
-  background: #f8f9fa;
-  border-radius: 5px;
-  font-size: 13px;
-}
 
-.demo-accounts h3 {
-  margin-bottom: 10px;
-  color: #555;
-  font-size: 14px;
-}
-
-.demo-accounts p {
-  margin: 5px 0;
-  color: #666;
-}
 </style>

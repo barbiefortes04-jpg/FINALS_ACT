@@ -16,78 +16,14 @@ app.use(cors({
 }));
 app.use(bodyParser.json());
 
-// Mock database
-const users = [
-  {
-    id: 1,
-    name: 'Juan dela Cruz',
-    email: 'student1@example.com',
-    password: 'password',
-    role: 'student'
-  },
-  {
-    id: 2,
-    name: 'Dr. Maria Smith',
-    email: 'teacher1@example.com',
-    password: 'password',
-    role: 'teacher'
-  },
-  {
-    id: 3,
-    name: 'Admin User',
-    email: 'admin@example.com',
-    password: 'password',
-    role: 'admin'
-  }
-];
+// In-memory data stores
+const users = [];
 
-const projects = [
-  {
-    id: 1,
-    title: 'AI Ethics Research',
-    description: 'Exploring ethical implications of AI in healthcare',
-    research_field: 'Artificial Intelligence',
-    student_id: 1,
-    teacher_id: 2,
-    status: 'in_progress',
-    grade: null,
-    start_date: '2025-09-01',
-    submission_deadline: '2025-12-01',
-    created_at: '2025-09-01T00:00:00Z',
-    updated_at: '2025-09-01T00:00:00Z'
-  }
-];
+const projects = [];
 
-const submissions = [
-  {
-    id: 1,
-    project_id: 1,
-    file_name: 'proposal.pdf',
-    file_size: 1024000,
-    submission_type: 'proposal',
-    version: 1,
-    status: 'approved',
-    notes: 'Initial proposal submission',
-    created_at: '2025-09-15T00:00:00Z'
-  }
-];
+const submissions = [];
 
-const comments = [
-  {
-    id: 1,
-    project_id: 1,
-    user_id: 2,
-    content: 'Great proposal! Please add more references.',
-    comment_type: 'feedback',
-    created_at: '2025-09-20T00:00:00Z',
-    user: {
-      id: 2,
-      name: 'Dr. Maria Smith',
-      email: 'teacher1@example.com',
-      role: 'teacher'
-    }
-  }
-];
+const comments = [];
 
 // Audit logs for DPA 2012 compliance
 const auditLogs = [];
@@ -847,63 +783,7 @@ app.get('/api/admin/audit-logs/export', verifyAdmin, (req, res) => {
 
 // Get Success Papers Repository (All authenticated users)
 app.get('/api/success-papers', verifyToken, (req, res) => {
-  // Sample successful research papers data
-  const successPapers = [
-    {
-      id: 1,
-      title: 'Machine Learning Applications in Student Performance Prediction',
-      studentName: 'Maria Santos',
-      mentorName: 'Dr. Juan Dela Cruz',
-      department: 'School of SITE',
-      researchFocus: 'Artificial Intelligence',
-      academicYear: 2026,
-      status: 'final_approved',
-      abstract: 'This paper presents a comprehensive study of machine learning algorithms applied to predict student academic performance. The research implements various supervised learning models and evaluates their effectiveness.',
-      keywords: ['Machine Learning', 'Education', 'Prediction', 'Neural Networks', 'Data Mining'],
-      completionDate: '2026-01-15',
-      approvalDate: '2026-01-18',
-      score: '95/100',
-      fileName: 'ML_Student_Performance_MSantos.pdf',
-      fileSize: '4.2 MB',
-      downloadUrl: '/downloads/papers/ml-student-performance.pdf'
-    },
-    {
-      id: 2,
-      title: 'Cloud Computing Architecture for Academic Institutions',
-      studentName: 'John Reyes',
-      mentorName: 'Dr. Maria Garcia',
-      department: 'School of SITE',
-      researchFocus: 'Cloud Computing',
-      academicYear: 2025,
-      status: 'final_approved',
-      abstract: 'An innovative approach to designing scalable cloud infrastructure specifically tailored for educational institutions, focusing on cost optimization and security.',
-      keywords: ['Cloud Computing', 'AWS', 'Infrastructure', 'Security', 'Education'],
-      completionDate: '2025-12-10',
-      approvalDate: '2025-12-15',
-      score: '92/100',
-      fileName: 'Cloud_Architecture_JReyes.pdf',
-      fileSize: '3.8 MB',
-      downloadUrl: '/downloads/papers/cloud-architecture.pdf'
-    },
-    {
-      id: 3,
-      title: 'Blockchain Technology in Supply Chain Management',
-      studentName: 'Ana Lim',
-      mentorName: 'Dr. Roberto Tan',
-      department: 'Engineering',
-      researchFocus: 'Blockchain',
-      academicYear: 2025,
-      status: 'final_approved',
-      abstract: 'This research explores the application of blockchain technology to improve transparency and efficiency in supply chain operations.',
-      keywords: ['Blockchain', 'Supply Chain', 'Distributed Systems', 'Cryptocurrency'],
-      completionDate: '2025-11-20',
-      approvalDate: '2025-11-25',
-      score: '90/100',
-      fileName: 'Blockchain_Supply_Chain_ALim.pdf',
-      fileSize: '5.1 MB',
-      downloadUrl: '/downloads/papers/blockchain-supply-chain.pdf'
-    }
-  ];
+  const successPapers = [];
 
   res.json({
     success: true,
