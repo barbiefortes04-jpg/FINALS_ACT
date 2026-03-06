@@ -367,7 +367,7 @@ export default {
           {
             id: 1,
             name: 'Althea Ramos',
-            email: 'althea.ramos@example.com',
+            email: 'althea.ramos@spup.edu.ph',
             academicYear: '2025',
             projects: [
               {
@@ -383,7 +383,7 @@ export default {
           {
             id: 2,
             name: 'Miguel Santos',
-            email: 'miguel.santos@example.com',
+            email: 'miguel.santos@spup.edu.ph',
             academicYear: '2025',
             projects: [
               {
@@ -399,7 +399,7 @@ export default {
           {
             id: 3,
             name: 'Bianca Lopez',
-            email: 'bianca.lopez@example.com',
+            email: 'bianca.lopez@spup.edu.ph',
             academicYear: '2024',
             projects: [
               {

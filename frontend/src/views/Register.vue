@@ -27,7 +27,7 @@
             v-model="form.email"
             type="email"
             required
-            placeholder="Enter your email"
+            placeholder="you@spup.edu.ph"
           />
         </div>
 

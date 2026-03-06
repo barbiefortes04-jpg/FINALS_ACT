@@ -200,19 +200,19 @@ CREATE TABLE notifications (
 
 -- Insert Admin User (password: admin123)
 INSERT INTO users (name, email, password, role, status, created_at) VALUES
-('System Administrator', 'admin@research.edu', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin', 'active', NOW());
+('System Administrator', 'admin@spup.edu.ph', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin', 'active', NOW());
 
 -- Insert Sample Teachers (password: teacher123)
 INSERT INTO users (name, email, password, role, department, status, created_at) VALUES
-('Dr. Maria Santos', 'maria.santos@research.edu', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'teacher', 'Computer Science', 'active', NOW()),
-('Dr. John Rivera', 'john.rivera@research.edu', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'teacher', 'Engineering', 'active', NOW()),
-('Dr. Ana Cruz', 'ana.cruz@research.edu', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'teacher', 'Information Technology', 'active', NOW());
+('Dr. Maria Santos', 'maria.santos@spup.edu.ph', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'teacher', 'Computer Science', 'active', NOW()),
+('Dr. John Rivera', 'john.rivera@spup.edu.ph', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'teacher', 'Engineering', 'active', NOW()),
+('Dr. Ana Cruz', 'ana.cruz@spup.edu.ph', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'teacher', 'Information Technology', 'active', NOW());
 
 -- Insert Sample Students (password: student123)
 INSERT INTO users (name, email, password, role, student_id, department, status, created_at) VALUES
-('Juan Dela Cruz', 'juan.delacruz@student.edu', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'student', '2024-00001', 'Computer Science', 'active', NOW()),
-('Maria Garcia', 'maria.garcia@student.edu', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'student', '2024-00002', 'Information Technology', 'active', NOW()),
-('Pedro Reyes', 'pedro.reyes@student.edu', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'student', '2024-00003', 'Engineering', 'active', NOW());
+('Juan Dela Cruz', 'juan.delacruz@spup.edu.ph', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'student', '2024-00001', 'Computer Science', 'active', NOW()),
+('Maria Garcia', 'maria.garcia@spup.edu.ph', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'student', '2024-00002', 'Information Technology', 'active', NOW()),
+('Pedro Reyes', 'pedro.reyes@spup.edu.ph', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'student', '2024-00003', 'Engineering', 'active', NOW());
 
 -- Note: Default password for all accounts is hashed using bcrypt
 -- Admin: admin123

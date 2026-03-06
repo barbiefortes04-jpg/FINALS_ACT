@@ -522,46 +522,7 @@ body {
     margin-top: 0.5rem;
 }
 
-/* Demo Section */
-.demo-section {
-    background: var(--bg-dark);
-    padding: 1.5rem;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-}
 
-.demo-title {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-.demo-items {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-.demo-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.85rem;
-}
-
-.demo-label {
-    color: var(--text-secondary);
-    font-weight: 500;
-}
-
-.demo-value {
-    color: var(--primary);
-    font-weight: 600;
-    font-family: 'Monaco', 'Menlo', monospace;
-}
 
 /* Mobile Login */
 @media (max-width: 768px) {
@@ -677,24 +638,7 @@ body {
     color: var(--primary-dark);
 }
 
-/* Demo Credentials */
-.demo-credentials {
-    background: var(--bg-dark);
-    padding: 1.5rem;
-    border-radius: 8px;
-    margin-top: 2rem;
-    border-left: 3px solid var(--primary);
-}
 
-.demo-credentials p {
-    margin: 0.5rem 0;
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-}
-
-.demo-credentials strong {
-    color: var(--text-primary);
-}
 
 /* Messages */
 .error-msg {
